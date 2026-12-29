@@ -448,7 +448,7 @@
         </h3>
         <p class="author__bio" itemprop="description">
           <span class="lang-en">Algorithm Researcher at ModelBest / OpenBMB</span>
-          <span class="lang-zh">面壁智能 / OpenBMB 算法研发（数学方向主责）</span>
+          <span class="lang-zh">面壁智能 / OpenBMB 算法研究员</span>
         </p>
       </div>
       <ul class="author__urls">
@@ -500,18 +500,18 @@
       <section class="page__content" itemprop="text">
         <div class="lang-en">
           <p>
-            I am an Algorithm Researcher at <a href="https://huggingface.co/openbmb">ModelBest / OpenBMB</a>, leading mathematical reasoning model and data R&amp;D. My research focuses on scaling mathematical reasoning in open language models across the full stack—from tiered pre-training corpora and long-CoT reinforcement learning to olympiad-level open-ended theorem proving and formal/tool-augmented mathematical reasoning.
+            I am an Algorithm Researcher at <a href="https://huggingface.co/openbmb">ModelBest / OpenBMB</a>, working on mathematical reasoning in large language models. I am interested in how data, reinforcement learning, and verification environments come together to make models genuinely better at math—from pre-training corpora and long-CoT RL to olympiad-level theorem proving and tool-assisted reasoning.
           </p>
           <p>
-            I received my M.Eng. and B.Eng. in Computer Science from Soochow University (2018–2025), and previously interned at Alibaba Tongyi Lab working on tool-augmented mathematical reasoning and MCTS.
+            I received my M.Eng. and B.Eng. in Computer Science from Soochow University (2018–2025), and previously interned at Alibaba Tongyi Lab.
           </p>
         </div>
         <div class="lang-zh">
           <p>
-            我目前在 <a href="https://huggingface.co/openbmb">面壁智能 / OpenBMB</a> 担任大模型算法研发（数学方向主责），聚焦大模型数学推理全链路：涵盖预训练与 Midtrain 分级数学语料治理、长思维链 SFT 与强化学习（RLVR / 无 Critic RL / 长上下文 MoE RL）、奥赛级开放数学证明，以及形式化与工具增强数学推理。
+            我目前在 <a href="https://huggingface.co/openbmb">面壁智能（OpenBMB）</a>从事大模型算法研究，主要负责数学推理方向。我的工作围绕预训练数据、长思维链强化学习、奥赛级数学证明，以及形式化与工具辅助推理展开。
           </p>
           <p>
-            2018–2025 年就读于苏州大学计算机科学与技术本硕，此前曾在阿里巴巴通义实验室实习，研究工具增强数学推理与 MCTS 路径搜索。
+            本硕毕业于苏州大学计算机专业（2018–2025），此前曾在阿里巴巴通义实验室实习。
           </p>
         </div>
 
@@ -541,16 +541,16 @@
 
         <ul class="lang-zh">
           <li>
-            <strong>开放数学证明（Open-Ended Proof）：</strong>将强化学习从可核对短答案题拓展至无唯一标准答案的奥赛级自然语言证明，建立证明题忠实度审计与数据构建、面向奥赛证明的 LLM Judge 裁判标定与奖励协议、Generate-Verify-Refine（GVR）训练与推理时验证，以及长上下文 MoE 证明 RL 训推对齐；核心证明模型与验证链路支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> 在 CMO 2026 取得 123/126 官方金牌认证、IMO 2026 自评 32/42（金牌线 29），IMO-ProofBench 达 64.1（<a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">imo-harness</a>）。
+            <strong>奥赛级开放数学证明：</strong>将推理强化学习从有标准答案的计算题推进到开放式自然语言证明，围绕证明数据核验、LLM 裁判标定与奖励设计、生成—验证—修正（GVR）及长上下文 MoE 训练开展工作；相关模型与评测流程用于 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>，在 CMO 2026 获 123/126 官方金牌认证，IMO 2026 自评 32/42（金牌线 29），IMO-ProofBench 达 64.1（<a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">imo-harness</a>）。
           </li>
           <li>
-            <strong>长思维链后训练与推理 RL：</strong>参与构建 550 万条数学长思维链 SFT 数据（<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>）并负责交付 <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a> 第一大分区 Math（32,412 题，占 37.7%）；作为第二作者参与 128K 长上下文 Critic RL 实践 <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a>，并推进课程 SFT 与无 Critic RL 路线，支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a>（AIME25/26 86.5/86.5，MATH-500 94.6）与 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>（AIME25 97.3，AIME26 95.8，IMO-AnswerBench 88.2）开源发布。
+            <strong>长思维链后训练与强化学习：</strong>构建大规模可验证数学 SFT 数据（<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a> 数学部分 550 万条）与强化学习题库（<a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a> 数学部分 32,412 题，占 37.7%），作为第二作者参与 128K 长上下文强化学习工作 <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a>，相关数据与训练方案用于 <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a>（AIME25/26 86.5）和 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>（AIME25 97.3，AIME26 95.8）。
           </li>
           <li>
-            <strong>数学预训练与分级数据体系：</strong>作为第一作者主导构建 <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a>（290B+ token，L1/L2/L3 分级语料，2026 年 2 月登顶 Hugging Face Datasets Trending #1），开源数学网页解析器（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>）与多形态精炼合成工具（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>）；并作为核心作者参与通用分级预训练语料 <a href="https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3">Ultra-FineWeb-L3</a>（第二作者，600B+ 中英精炼合成语料）与 <a href="https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L1">Ultra-FineWeb-L1</a>（第四作者，1T+ 网页清洗基座语料）及分级数据管理技术报告（<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>）。
+            <strong>数学预训练与分级数据：</strong>作为第一作者构建并开源 <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a>（290B+ token，2026 年 2 月 Hugging Face Datasets Trending 第一）及配套数学网页解析器（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>）与合成工具（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>）；同时参与 <a href="https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3">Ultra-FineWeb-L3</a>（第二作者，600B+ 中英合成预训练语料）、<a href="https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L1">Ultra-FineWeb-L1</a>（第四作者，1T+ 英文网页清洗语料）和分级数据技术报告（<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>）。
           </li>
           <li>
-            <strong>形式化与工具增强数学推理：</strong>持续探索面向高阶与研究级数学的形式化定理证明及可验证工具交互推理环境。
+            <strong>形式化与工具辅助数学推理：</strong>探索面向高阶数学的形式化定理证明与工具交互推理环境。
           </li>
         </ul>
 
