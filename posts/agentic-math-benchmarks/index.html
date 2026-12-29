@@ -405,13 +405,8 @@
       </ul>
 
       <figure>
-        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="TBS-Math、ArXivLean 与 ArXivMath 在 31 个 arXiv math 分类上的学科光谱对比">
-        <figcaption>图 1：TBS-Math（工程题与 Lean 题拆分）、ArXivLean（全 4 期 vs 1126）与 ArXivMath（全 11 期 vs 1126）在 31 个活跃 <code>math.*</code> 子类上的分布光谱。</figcaption>
-      </figure>
-
-      <figure>
-        <img src="./images/fig3_arxiv_32_taxonomy.png" alt="arXiv 32 个数学分类在 ArXivMath 与 ArXivLean 中的覆盖矩阵">
-        <figcaption>图 2：arXiv 全部 32 个 <code>math.*</code> 分类在 ArXivMath（436 题）与 ArXivLean（190 题）中的命中频次与形式化盲区。</figcaption>
+        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="三套基准的三区覆盖占比与核心学科错位对比">
+        <figcaption>图 1：（a）三套基准在三类学科区间的占比结构；（b）最新一期（<code>1126</code> 与 TBS-Math 工程题）在应用核心、组合、代数、分析、几何及高抽象形式化盲区上的对比。</figcaption>
       </figure>
 
       <h3>同源论文的“一文两面”（全周期 13 篇交集）</h3>
@@ -470,8 +465,8 @@
       </ol>
 
       <figure>
-        <img src="./images/fig2_arxivmath_vs_arxivlean.png" alt="ArXivMath 11 期与 ArXivLean 4 期的演进趋势及 1126 同期对比">
-        <figcaption>图 3：ArXivMath 全 11 期与 ArXivLean 全 4 期的组合占比下降、答案长度跃迁与 <code>1126</code> 同期六大领域分布对比。</figcaption>
+        <img src="./images/fig2_arxivmath_evolution.png" alt="ArXivMath 全 11 期的组合占比下降、题干长度翻倍与答案长度跃迁">
+        <figcaption>图 2：ArXivMath 全 11 期（<code>1225</code>–<code>1126</code>）演进：（a）<code>math.CO</code> 占比从峰值 65.2% 降至 16.3%；（b）<code>0826</code> 起题干中位长度翻倍，<code>1026</code> 起答案中位长度跃升至 79–91 字符。</figcaption>
       </figure>
 
       <h3>工具在研究级求解题里到底起什么作用？</h3>
@@ -551,6 +546,11 @@
         </table>
       </div>
 
+      <figure>
+        <img src="./images/fig3_arxivlean_leap.png" alt="ArXivLean 四期证明体量增长与 1126 混合工具调用画像">
+        <figcaption>图 3：（a）ArXivLean 四期题面冻结定义与通过解代码行数的量级跃迁；（b）<code>1126</code> 公开轨迹中的混合工具调用率（79.2% 先调用 Python 探测真假与反例）。</figcaption>
+      </figure>
+
       <p>从 1,966 条公开评测轨迹中可以提炼出三个非常关键的事实：</p>
       <ul>
         <li><strong>真假未知（Prove-or-Disprove）彻底改变了交互策略：</strong>在 <code>0926</code> 和 <code>1126</code> 已解出的题目里，约 <strong>25%–30% 是假命题（需提交 <code>arxivlean_disproof</code>）</strong>——例如将推翻 1939 年 Erdős-Mahler 猜想或 Katok 猜想的最新反例论文还原成中立猜想陈述，不告诉模型真假。抽查 <code>1126</code> 的 120 条轨迹可以看到，<strong>79.2% 的轨迹在动手写 Lean 之前会先调 Python（29.2% 调 Sage，25.0% 调 GAP）</strong>做数值探测和反例搜索。</li>
@@ -564,8 +564,8 @@
       </p>
 
       <figure>
-        <img src="./images/fig4_tbs_math_17_anatomy.png" alt="Terminal-Bench Science Math 17 道题的领域结构、数据来源与三榜互补关系">
-        <figcaption>图 4：TBS-Math 17 题的细分领域、四类题源构成及与 ArXivMath / ArXivLean 的学科互补分布。</figcaption>
+        <img src="./images/fig4_tbs_math_breakdown.png" alt="TBS-Math 17 道题的细分领域与题源构成">
+        <figcaption>图 4：TBS-Math（17 题）的（a）细分学科分布与（b）四类题源构成（53% 采用作者编写的对抗合成仿真数据）。</figcaption>
       </figure>
 
       <p>
@@ -683,13 +683,8 @@
       </ul>
 
       <figure>
-        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="Subject spectrum across TBS-Math, ArXivLean, and ArXivMath">
-        <figcaption>Figure 1: Subfield spectrum across TBS-Math (engineering vs. Lean), ArXivLean (all 4 releases vs. 1126), and ArXivMath (all 11 releases vs. 1126).</figcaption>
-      </figure>
-
-      <figure>
-        <img src="./images/fig3_arxiv_32_taxonomy.png" alt="Coverage matrix across all 32 arXiv math subfields">
-        <figcaption>Figure 2: Coverage across all 32 arXiv <code>math.*</code> subfields in ArXivMath (436 tasks) and ArXivLean (190 tasks).</figcaption>
+        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="Three-zone coverage breakdown and key subfield contrasts">
+        <figcaption>Figure 1: (a) Three-zone task breakdown across TBS-Math, ArXivLean, and ArXivMath; (b) key subfield contrasts in the latest releases, highlighting TBS-Math's applied core and ArXivLean's zero-coverage abstract blind spot.</figcaption>
       </figure>
 
       <p>
@@ -707,8 +702,8 @@
       </ol>
 
       <figure>
-        <img src="./images/fig2_arxivmath_vs_arxivlean.png" alt="Evolution of ArXivMath and ArXivLean through 1126">
-        <figcaption>Figure 3: Longitudinal evolution of Combinatorics share, answer length, and <code>1126</code> domain distributions across ArXivMath and ArXivLean.</figcaption>
+        <img src="./images/fig2_arxivmath_evolution.png" alt="Longitudinal evolution of ArXivMath across 11 monthly releases">
+        <figcaption>Figure 2: Evolution across all 11 ArXivMath releases (<code>1225</code>–<code>1126</code>): (a) de-biasing away from <code>math.CO</code> (65.2% peak → 16.3%); (b) doubling of median prompt length (<code>0826+</code>) and jump in median answer length to 79–91 chars (<code>1026+</code>).</figcaption>
       </figure>
 
       <p>
@@ -725,14 +720,19 @@
         <li><strong>Multi-thousand-line modular proofs:</strong> Median passing solutions in <code>1126</code> reach <strong>2,369 lines of Lean (up to 19,741 lines) across 62 tool turns and 329K output tokens</strong>, driving frontier pass rates from ~85% on <code>0926</code> down to 46% on <code>1126</code>. Auditing all 233 failed submissions in <code>1126</code> confirms that failures rarely stem from Lean syntax errors; almost all result from unresolved mathematical subgoals leaving residual <code>sorry</code> placeholders.</li>
       </ul>
 
+      <figure>
+        <img src="./images/fig3_arxivlean_leap.png" alt="ArXivLean scale growth and hybrid tool usage in 1126">
+        <figcaption>Figure 3: (a) Multi-fold growth of frozen prompt definitions and passing Lean proof length across four ArXivLean releases; (b) hybrid tool invocation rates in <code>1126</code> trajectories (79.2% run Python scripts alongside Lean).</figcaption>
+      </figure>
+
       <h2 id="en-sec4">4. Terminal-Bench Science Math (17 Tasks): Adversarial Simulation &amp; Hidden Baselines</h2>
       <p>
         In <code>harbor-framework/terminal-bench-science</code> (<code>v0.1.0</code>), the 17 mathematics tasks split into 4 Lean theorem-proving tasks and <strong>13 terminal scientific-computing tasks</strong> spanning optimization (4), dynamical system identification (3), statistical inference (3), sparse linear solvers (2), and DNA storage coding (1).
       </p>
 
       <figure>
-        <img src="./images/fig4_tbs_math_17_anatomy.png" alt="Anatomy of Terminal-Bench Science Math 17 tasks">
-        <figcaption>Figure 4: Domain breakdown, data provenance, and complementary coverage of the 17 tasks in TBS-Math.</figcaption>
+        <img src="./images/fig4_tbs_math_breakdown.png" alt="Subdomain and provenance breakdown of TBS-Math 17 tasks">
+        <figcaption>Figure 4: TBS-Math (17 tasks) by (a) mathematical subdomain and (b) data provenance (53% built on custom adversarial synthetic generators).</figcaption>
       </figure>
 
       <p>
