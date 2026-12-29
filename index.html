@@ -2,253 +2,390 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chuyue Zhou (周楚越) — LLM Mathematical Reasoning &amp; Post-Training</title>
-  <meta name="description" content="Chuyue Zhou (周楚越), LLM Algorithm Researcher focusing on mathematical reasoning, post-training (SFT/RL), formal verification, and scalable data systems.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyue Zhou 周楚越</title>
+  <meta name="description" content="Chuyue Zhou (周楚越) — LLM Algorithm Researcher focusing on mathematical reasoning, post-training, open-ended proving, and verifiable math environments.">
+  <meta property="og:title" content="Chuyue Zhou 周楚越">
+  <meta property="og:description" content="LLM Algorithm Researcher at ModelBest / OpenBMB">
+  <meta property="og:url" content="https://zhouchuyue.github.io/">
+  <link rel="canonical" href="https://zhouchuyue.github.io/">
   <style>
     :root {
       --bg: #ffffff;
-      --fg: #181c22;
-      --muted: #596370;
-      --accent: #1b437a;
-      --accent-soft: #f3f6fb;
-      --border: #e5e9f0;
-      --badge-bg: #eef2f8;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1318;
-        --fg: #e6ebf2;
-        --muted: #9aa5b4;
-        --accent: #7ab3ff;
-        --accent-soft: #161d27;
-        --border: #252e3a;
-        --badge-bg: #1b2431;
-      }
+      --footer-bg: #f2f3f3;
+      --text: #494e52;
+      --heading: #3d4144;
+      --muted: #7a8288;
+      --link: #2f7f93;
+      --link-hover: #1d5a6a;
+      --border: #f2f3f3;
+      --border-strong: #e2e4e6;
+      --badge-bg: #eef5f7;
     }
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
     body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
       font-size: 15.5px;
-      line-height: 1.7;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 820px;
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Masthead (AcademicPages / Minimal Mistakes style) */
+    .masthead {
+      position: relative;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-strong);
+      z-index: 20;
+    }
+    .masthead__inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 52px 24px 72px;
-    }
-    header {
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-    }
-    .header-top {
+      padding: 0.95rem 1.5rem;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
+      gap: 1rem;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 30px;
+    .masthead__nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.6rem;
+    }
+    .site-title {
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+      margin-right: 0.6rem;
     }
-    .zh-name {
-      font-weight: 500;
+    .site-title:hover {
+      color: var(--heading);
+      text-decoration: none;
+    }
+    .nav-link {
+      font-size: 0.95rem;
       color: var(--muted);
-      font-size: 22px;
-      margin-left: 8px;
+      font-weight: 500;
+      padding: 0.2rem 0;
+      position: relative;
     }
+    .nav-link:hover {
+      color: var(--heading);
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--muted);
+      transform: scaleX(0);
+      transition: transform 0.18s ease;
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Compact EN / 中文 switch */
     .lang-toggle {
       display: inline-flex;
       align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
-      background: var(--accent-soft);
-      font-size: 12.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fafafa;
       flex-shrink: 0;
-      margin-top: 4px;
+      font-size: 0.78rem;
     }
     .lang-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 0.24rem 0.58rem;
       cursor: pointer;
       font: inherit;
+      font-weight: 600;
       line-height: 1.3;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .lang-btn.active {
-      background: var(--accent);
+      background: var(--link);
       color: #ffffff;
-      font-weight: 600;
     }
-    @media (prefers-color-scheme: dark) {
-      .lang-btn.active {
-        color: #0f1318;
-      }
-    }
-    .subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 15.5px;
-    }
-    .nav-links {
+
+    /* Two-column main layout */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.1rem 1.5rem 3.4rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      align-items: flex-start;
+      gap: 3.1rem;
     }
-    a {
-      color: var(--accent);
-      text-decoration: none;
+
+    /* Left Sticky Sidebar */
+    .sidebar {
+      width: 235px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 1.75rem;
     }
-    a:hover {
+    .author__avatar {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .author__avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .author__name {
+      margin: 0 0 0.25rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.3;
+    }
+    .author__bio {
+      margin: 0 0 1.1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .author__urls {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.875rem;
+    }
+    .author__urls li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .author__urls a {
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .author__urls a:hover {
+      color: var(--link);
       text-decoration: underline;
     }
-    h2 {
-      font-size: 18px;
-      font-weight: 650;
-      margin: 34px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      letter-spacing: -0.01em;
-    }
-    p {
-      margin: 0 0 12px;
-    }
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 15px 17px;
-      background: var(--bg);
-    }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .card-title {
-      font-weight: 650;
-      font-size: 15.5px;
-    }
-    .tag {
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--badge-bg);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      font-weight: 500;
-    }
-    .card p {
-      font-size: 14px;
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
       color: var(--muted);
-      margin: 0 0 10px;
-      line-height: 1.55;
+      fill: currentColor;
     }
-    .card-links {
-      font-size: 13px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+
+    /* Main Content Column */
+    .page {
+      flex: 1;
+      min-width: 0;
+      max-width: 820px;
     }
-    .pub-list, .exp-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .page__title {
+      margin: 0 0 1.1rem;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
-    .pub-item {
-      padding: 11px 0;
-      border-bottom: 1px dashed var(--border);
+    .page__content p {
+      margin: 0 0 1rem;
     }
-    .pub-item:last-child {
-      border-bottom: none;
+    .page__content h2 {
+      margin: 2.25rem 0 0.85rem;
+      padding-bottom: 0.4rem;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border-strong);
+      line-height: 1.3;
+    }
+    .section-lead {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .page__content ul {
+      margin: 0 0 1.1rem;
+      padding-left: 1.35rem;
+    }
+    .page__content li {
+      margin-bottom: 0.7rem;
+    }
+    .page__content li:last-child {
+      margin-bottom: 0;
+    }
+    .page__content strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    /* Publications — Zhihong Shao's classic 4-line bullet format */
+    .pub-list {
+      padding-left: 1.35rem;
+    }
+    .pub-list li {
+      margin-bottom: 1.05rem;
+      line-height: 1.62;
     }
     .pub-title {
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .pub-venue {
+      color: var(--text);
+    }
+    .pub-note {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.05rem 0.45rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      display: block;
-      margin-bottom: 2px;
-    }
-    .pub-authors {
-      font-size: 14px;
-      color: var(--muted);
-      display: block;
-    }
-    .pub-authors strong {
-      color: var(--fg);
-      font-weight: 600;
-    }
-    .pub-meta {
-      font-size: 13.5px;
-      margin-top: 3px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .venue {
-      color: var(--muted);
-      font-style: italic;
-    }
-    .award {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
+      color: var(--link-hover);
       background: var(--badge-bg);
-      padding: 1px 7px;
-      border-radius: 4px;
+      border-radius: 3px;
     }
-    .exp-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 7px 0;
-      font-size: 14.5px;
+    .pub-links a {
+      font-weight: 500;
+    }
+
+    /* Experience list */
+    .exp-list li {
+      margin-bottom: 0.55rem;
     }
     .exp-date {
       color: var(--muted);
-      white-space: nowrap;
-      font-size: 13.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      margin-right: 0.35rem;
     }
-    footer {
-      margin-top: 48px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+
+    /* Footer (AcademicPages style) */
+    .page__footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-strong);
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      font-size: 0.82rem;
     }
+    .page__footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.4rem 1.5rem 1.8rem;
+    }
+    .page__footer-follow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 0.55rem;
+    }
+    .page__footer-follow strong {
+      color: var(--heading);
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+    .page__footer-follow a {
+      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .page__footer-follow a:hover {
+      color: var(--heading);
+      text-decoration: none;
+    }
+    .page__footer-copyright {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Bilingual toggle */
     html[data-lang="en"] .lang-zh { display: none; }
     html[data-lang="zh"] .lang-en { display: none; }
-    @media (max-width: 600px) {
-      .wrap { padding: 32px 18px 48px; }
-      .header-top { flex-direction: column; gap: 8px; }
-      .exp-item { flex-direction: column; gap: 2px; }
+
+    /* Mobile / Tablet responsive */
+    @media (max-width: 860px) {
+      .main-wrap {
+        flex-direction: column;
+        gap: 1.8rem;
+        padding: 1.4rem 1.15rem 2.6rem;
+      }
+      .sidebar {
+        width: 100%;
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.25rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-strong);
+      }
+      .author__avatar {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .author__meta {
+        flex: 1;
+        min-width: 190px;
+      }
+      .author__bio {
+        margin-bottom: 0;
+      }
+      .author__urls {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1.1rem;
+      }
+      .author__urls li {
+        margin-bottom: 0;
+      }
+      .masthead__inner {
+        padding: 0.8rem 1.15rem;
+      }
+      .page__title {
+        font-size: 1.6rem;
+      }
     }
   </style>
   <script>
@@ -264,226 +401,295 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="header-top">
-        <h1>
-          <span class="lang-en">Chuyue Zhou <span class="zh-name">周楚越</span></span>
-          <span class="lang-zh">周楚越 <span class="zh-name">Chuyue Zhou</span></span>
-        </h1>
-        <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
-        </div>
-      </div>
-      <p class="subtitle">
-        <span class="lang-en">LLM Algorithm Researcher (Math Direction Lead) · ModelBest / OpenBMB · Beijing, China</span>
-        <span class="lang-zh">大模型算法研发（数学方向主责） · 面壁智能 / OpenBMB · 北京</span>
-      </p>
-      <nav class="nav-links" aria-label="Primary links">
-        <a href="https://github.com/ZhouChuYue">GitHub</a>
-        <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a>
-        <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5</a>
-        <a href="https://huggingface.co/openbmb">OpenBMB HF</a>
-        <a href="mailto:1363351303@qq.com">1363351303@qq.com</a>
+  <header class="masthead">
+    <div class="masthead__inner">
+      <nav class="masthead__nav" aria-label="Primary navigation">
+        <a class="site-title" href="https://zhouchuyue.github.io/">
+          <span class="lang-en">Chuyue Zhou 周楚越</span>
+          <span class="lang-zh">周楚越 Chuyue Zhou</span>
+        </a>
+        <a class="nav-link" href="#research-highlights">
+          <span class="lang-en">Research</span>
+          <span class="lang-zh">研究方向</span>
+        </a>
+        <a class="nav-link" href="#publications">
+          <span class="lang-en">Publications</span>
+          <span class="lang-zh">论文与报告</span>
+        </a>
+        <a class="nav-link" href="#open-source">
+          <span class="lang-en">Open Source</span>
+          <span class="lang-zh">开源项目</span>
+        </a>
+        <a class="nav-link" href="#experience">
+          <span class="lang-en">Experience</span>
+          <span class="lang-zh">经历</span>
+        </a>
       </nav>
-    </header>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
 
-    <section>
-      <h2>
-        <span class="lang-en">About</span>
-        <span class="lang-zh">个人简介</span>
-      </h2>
-      <div class="lang-en">
-        <p>
-          I am an Algorithm Researcher at <strong>ModelBest / OpenBMB</strong>, leading mathematical reasoning model and data R&amp;D. My work spans the full stack of LLM mathematical reasoning: tiered pre-training &amp; mid-training data systems, long-CoT SFT and reinforcement learning (critic-free MGPO &amp; long-context MoE RL), open-ended theorem proving with calibrated LLM judges, and verifiable formal/tool-use environments (Lean 4 &amp; sandboxed execution).
-        </p>
-        <p>
-          Previously, I received my M.Eng. and B.Eng. in Computer Science from <strong>Soochow University</strong> (2018–2025) and interned at <strong>Alibaba Tongyi Lab</strong> on tool-augmented math reasoning and MCTS.
+  <div class="main-wrap" role="main">
+    <aside class="sidebar" itemscope itemtype="http://schema.org/Person">
+      <div class="author__avatar">
+        <img src="https://avatars.githubusercontent.com/u/48047278?v=4" alt="Chuyue Zhou" itemprop="image">
+      </div>
+      <div class="author__meta">
+        <h3 class="author__name" itemprop="name">
+          <span class="lang-en">Chuyue Zhou</span>
+          <span class="lang-zh">周楚越</span>
+        </h3>
+        <p class="author__bio" itemprop="description">
+          <span class="lang-en">Algorithm Researcher at ModelBest / OpenBMB</span>
+          <span class="lang-zh">面壁智能 / OpenBMB 算法研发（数学方向主责）</span>
         </p>
       </div>
-      <div class="lang-zh">
-        <p>
-          目前在<strong>面壁智能 / OpenBMB</strong>担任大模型算法研发（数学方向主责），聚焦大模型数学推理全链路：覆盖预训练与 Midtrain 分级数学语料治理、长思维链 SFT 与强化学习（无 Critic MGPO 及 204K 长上下文 MoE RL）、无标准答案开放数学证明与裁判标定，以及可验证形式化/工具交互沙箱环境（Lean 4 与研究级数学合成）。
-        </p>
-        <p>
-          2018–2025 年就读于<strong>苏州大学</strong>计算机科学与技术本硕，此前曾在<strong>阿里巴巴通义实验室</strong>实习，研究工具增强数学推理与 MCTS 路径搜索。
-        </p>
-      </div>
-    </section>
-
-    <section>
-      <h2>
-        <span class="lang-en">Selected Open-Source Work</span>
-        <span class="lang-zh">开源代表作</span>
-      </h2>
-      <div class="card-grid">
-        <article class="card">
-          <div class="card-head">
-            <span class="card-title">UltraData-Math</span>
-            <span class="tag">
-              <span class="lang-en">First Author · HF #1</span>
-              <span class="lang-zh">第一作者 · HF Top 1</span>
-            </span>
-          </div>
-          <p class="lang-en">290B+ token tiered mathematical pre-training &amp; mid-training corpus (L1/L2/L3) with specialized math HTML parsing, quality curation, and multi-format synthesis. Reached #1 on Hugging Face Datasets Trending (Feb 2026).</p>
-          <p class="lang-zh">290B+ token 分级数学预训练与 Midtrain 语料（L1/L2/L3），涵盖数学专用网页解析器、质量精选与多形态精炼合成；2026 年 2 月登顶 Hugging Face Datasets Trending #1。</p>
-          <div class="card-links">
-            <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">Dataset</a>
-            <a href="https://github.com/UltraData-OpenBMB/UltraData-Math">Code</a>
-            <a href="https://arxiv.org/abs/2602.09003">Paper</a>
-            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>
-            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="card-title">MiniCPM5-15B-A2.5B &amp; 2B</span>
-            <span class="tag">CMO 2026 123/126</span>
-          </div>
-          <p class="lang-en">Open-source on-device reasoning models (15B-A2.5B gold medal at CMO 2026; 2B reaching AIME25/26 86.5/86.5). Contributed math data pipelines, curriculum SFT, critic-free RL (MGPO), open-ended proof RL, and GVR evaluation.</p>
-          <p class="lang-zh">开源端侧推理模型系列（15B-A2.5B 获 CMO 2026 123/126 金牌，2B 达 AIME25/26 86.5/86.5）。负责数学数据管线、课程 SFT、无 Critic RL（MGPO）、开放数学证明 RL 与 GVR 赛中保障。</p>
-          <div class="card-links">
-            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>
-            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="card-title">UltraData-SFT &amp; UltraData-RL</span>
-            <span class="tag">
-              <span class="lang-en">Core Math Contributor</span>
-              <span class="lang-zh">数学分区核心贡献</span>
-            </span>
-          </div>
-          <p class="lang-en">Large-scale verifiable long-CoT math SFT data (5.5M Math split) and RLVR problem pool (32.4K Math split, largest subset at 37.7%) with answer verification, consensus relabeling, and difficulty filtering.</p>
-          <p class="lang-zh">大规模可验证数学后训练开源数据集，参与构建 550 万条长思维链 Math SFT 分区，并负责交付 UltraData-RL-2609 第一大分区 Math（32,412 题，占 37.7%）。</p>
-          <div class="card-links">
-            <a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>
-            <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <span class="card-title">JustRL-II</span>
-            <span class="tag">
-              <span class="lang-en">Second Author</span>
-              <span class="lang-zh">第二作者</span>
-            </span>
-          </div>
-          <p class="lang-en">Scaling small LLMs to 128K mathematical reasoning with a critic. Contributed RLVR data verification, rollout-based difficulty recalibration, and long-context training diagnostics.</p>
-          <p class="lang-zh">面向 128K 长上下文小模型数学推理的 Critic RL 开源实践，负责数学 RLVR 数据验证、基于 rollout 的难度校准与长程训练诊断。</p>
-          <div class="card-links">
-            <a href="https://huggingface.co/openbmb/JustRL-II-base-model">Base Model &amp; Citation</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>
-        <span class="lang-en">Publications &amp; Technical Reports</span>
-        <span class="lang-zh">学术论文与技术报告</span>
-      </h2>
-      <ul class="pub-list">
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL II: Scaling Small LLMs to 128K Reasoning with a Critic</a></span>
-          <span class="pub-authors">Haoxuan Pan, <strong>Chuyue Zhou</strong>, Xin Li, et al.</span>
-          <div class="pub-meta">
-            <span class="venue">Technical Blog, 2026</span>
-            <a href="https://huggingface.co/openbmb/JustRL-II-base-model">[Model &amp; Citation]</a>
-          </div>
+      <ul class="author__urls">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          <span class="lang-en">Beijing, China</span>
+          <span class="lang-zh">中国 · 北京</span>
         </li>
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://arxiv.org/abs/2602.09003">Data Science and Technology Towards AGI Part I: Tiered Data Management</a></span>
-          <span class="pub-authors">Yudong Wang*, Zixuan Fu*, Hengyu Zhao*, Chen Zhao*, <strong>Chuyue Zhou*</strong>, et al.</span>
-          <div class="pub-meta">
-            <span class="venue">arXiv:2602.09003, 2026</span>
-            <span class="award">
-              <span class="lang-en">Equal Contribution</span>
-              <span class="lang-zh">共同第一作者</span>
-            </span>
-            <a href="https://arxiv.org/abs/2602.09003">[Paper]</a>
-            <a href="https://github.com/UltraData-OpenBMB/UltraData-Math">[Code]</a>
-          </div>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 8-4v6h2V8L12 3zm-6 8.47V16c0 2.21 2.69 4 6 4s6-1.79 6-4v-4.53l-6 3-6-3z"/></svg>
+          <span class="lang-en">Soochow University</span>
+          <span class="lang-zh">苏州大学（本硕）</span>
         </li>
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://aclanthology.org/2025.findings-acl.447/">ALW: Adaptive Layer-Wise Contrastive Decoding Enhancing Reasoning Ability in Large Language Models</a></span>
-          <span class="pub-authors">Yuechi Zhou, <strong>Chuyue Zhou</strong>, Jianxin Zhang, Juntao Li, Min Zhang</span>
-          <div class="pub-meta">
-            <span class="venue">Findings of ACL 2025</span>
-            <a href="https://aclanthology.org/2025.findings-acl.447/">[Paper]</a>
-          </div>
+        <li>
+          <a href="mailto:1363351303@qq.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>Email</span>
+          </a>
         </li>
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://arxiv.org/abs/2506.07900">MiniCPM4: Ultra-Efficient LLMs on End Devices</a></span>
-          <span class="pub-authors">MiniCPM Team (<strong>Chuyue Zhou</strong>, co-author)</span>
-          <div class="pub-meta">
-            <span class="venue">arXiv:2506.07900, 2025</span>
-            <a href="https://arxiv.org/abs/2506.07900">[Paper]</a>
-          </div>
+        <li>
+          <a href="https://github.com/ZhouChuYue" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
         </li>
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">The Benefits in Shallow: Merge Decoding Across Large Language Model Layers</a></span>
-          <span class="pub-authors">Yuechi Zhou*, <strong>Chuyue Zhou*</strong>, Wenjing Xie, Xinrui Wang, Jiuchang Chen, Zhenghua Ni, Juntao Li</span>
-          <div class="pub-meta">
-            <span class="venue">NLPCC 2024 (Oral)</span>
-            <span class="award">Outstanding Paper</span>
-            <a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">[Paper]</a>
-          </div>
+        <li>
+          <a href="https://huggingface.co/datasets/openbmb/UltraData-Math" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.5 8.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5zm7 0a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5zm-7.1 3.7a.75.75 0 0 1 1.04-.17 4.42 4.42 0 0 0 5.12 0 .75.75 0 1 1 .87 1.22 5.92 5.92 0 0 1-6.86 0 .75.75 0 0 1-.17-1.05z"/></svg>
+            <span>UltraData-Math</span>
+          </a>
         </li>
-        <li class="pub-item">
-          <span class="pub-title"><a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM: Information eNtropy based multi-step reasoning FOR large language Models</a></span>
-          <span class="pub-authors"><strong>Chuyue Zhou</strong>, Wangjie You, Juntao Li, Jing Ye, Kehai Chen, Min Zhang</span>
-          <div class="pub-meta">
-            <span class="venue">EMNLP 2023 (Main)</span>
-            <a href="https://aclanthology.org/2023.emnlp-main.216/">[Paper]</a>
-          </div>
+        <li>
+          <a href="https://huggingface.co/openbmb" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.2L18.8 8 12 11.8 5.2 8 12 4.2zM5 9.6l6 3.3v6.5l-6-3.3V9.6zm14 6.5-6 3.3v-6.5l6-3.3v6.5z"/></svg>
+            <span>OpenBMB HF</span>
+          </a>
         </li>
       </ul>
-    </section>
+    </aside>
 
-    <section>
-      <h2>
-        <span class="lang-en">Experience &amp; Education</span>
-        <span class="lang-zh">经历与教育背景</span>
-      </h2>
-      <ul class="exp-list">
-        <li class="exp-item">
-          <span>
-            <span class="lang-en"><strong>ModelBest / OpenBMB</strong> — LLM Algorithm Researcher (Math Direction Lead)</span>
-            <span class="lang-zh"><strong>面壁智能 / OpenBMB</strong> — 大模型算法研发（数学方向主责）</span>
-          </span>
-          <span class="exp-date">
-            <span class="lang-en">2025.06 – Present</span>
-            <span class="lang-zh">2025.06 – 至今</span>
-          </span>
-        </li>
-        <li class="exp-item">
-          <span>
-            <span class="lang-en"><strong>Alibaba Tongyi Lab</strong> — LLM Research Intern (Math RAG, Code &amp; MCTS)</span>
-            <span class="lang-zh"><strong>阿里巴巴通义实验室</strong> — 大模型方向研究实习生（数学 RAG / Code / MCTS）</span>
-          </span>
-          <span class="exp-date">2024.02 – 2024.08</span>
-        </li>
-        <li class="exp-item">
-          <span>
-            <span class="lang-en"><strong>Soochow University</strong> — M.Eng. in Computer Technology &amp; B.Eng. in Computer Science</span>
-            <span class="lang-zh"><strong>苏州大学（211）</strong> — 计算机技术硕士 · 计算机类本科</span>
-          </span>
-          <span class="exp-date">2018.09 – 2025.06</span>
-        </li>
-      </ul>
-    </section>
+    <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+      <header>
+        <h1 class="page__title" itemprop="headline">
+          <span class="lang-en">Chuyue Zhou 周楚越</span>
+          <span class="lang-zh">周楚越 Chuyue Zhou</span>
+        </h1>
+      </header>
 
-    <footer>
-      <span>© 2026 Chuyue Zhou</span>
-      <span><a href="https://github.com/ZhouChuYue">github.com/ZhouChuYue</a></span>
-    </footer>
+      <section class="page__content" itemprop="text">
+        <div class="lang-en">
+          <p>
+            I am an Algorithm Researcher at <a href="https://huggingface.co/openbmb">ModelBest / OpenBMB</a>, where I lead mathematical reasoning model and data R&amp;D. My work focuses on building scalable data pipelines, reinforcement learning algorithms, and verifiable environments that push mathematical reasoning in open language models—from pre-training corpora and long-CoT RLVR to open-ended theorem proving and formal/tool-augmented reasoning.
+          </p>
+          <p>
+            I received my M.Eng. and B.Eng. in Computer Science from Soochow University (2018–2025), and previously interned at Alibaba Tongyi Lab working on tool-augmented mathematical reasoning and MCTS.
+          </p>
+        </div>
+        <div class="lang-zh">
+          <p>
+            我目前在 <a href="https://huggingface.co/openbmb">面壁智能 / OpenBMB</a> 担任大模型算法研发（数学方向主责），主要聚焦大模型数学推理全链路：涵盖预训练与 Midtrain 分级数学语料治理、长思维链 SFT 与强化学习（RLVR / 无 Critic MGPO / 长上下文 MoE RL）、无标准答案开放数学证明与裁判标定，以及形式化证明（Lean 4）与可验证工具交互环境。
+          </p>
+          <p>
+            2018–2025 年就读于苏州大学计算机科学与技术本硕，此前曾在阿里巴巴通义实验室实习，研究工具增强数学推理与 MCTS 路径搜索。
+          </p>
+        </div>
+
+        <h2 id="research-highlights">
+          <span class="lang-en">Research Highlights</span>
+          <span class="lang-zh">研究方向与进展</span>
+        </h2>
+        <p class="section-lead">
+          <span class="lang-en">LLM Mathematical Reasoning, Post-Training &amp; Verifiable Environments</span>
+          <span class="lang-zh">大模型数学推理、后训练与可验证环境</span>
+        </p>
+
+        <ul class="lang-en">
+          <li>
+            <strong>Math Pre-Training &amp; Tiered Data Systems:</strong> Led the <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a> project (first author; 290B+ tokens across L1/L2/L3 tiers, reaching #1 on Hugging Face Datasets Trending in Feb 2026), establishing a specialized math HTML parser (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>), multi-stage quality curation, and multi-format synthesis (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>) documented in our tiered data management report (<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>).
+          </li>
+          <li>
+            <strong>Long-CoT Post-Training &amp; Reasoning RL:</strong> Built large-scale verifiable long-CoT SFT (<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>, 5.5M Math split) and RLVR pools (<a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a>, 32.4K Math split, 37.7% of total), and co-authored <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a> for 128K reasoning RL alongside critic-free MGPO training, supporting <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a> (86.5 on AIME25/26, 94.6 on MATH-500).
+          </li>
+          <li>
+            <strong>Open-Ended Theorem Proving &amp; Formal / Tool-Use Reasoning:</strong> Extended reasoning RL beyond short-answer verification to olympiad-level natural-language proofs through calibrated LLM judges, proof-quality auditing, and test-time verification—contributing to <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> (123/126 gold-medal level at CMO 2026). Currently exploring research-level math synthesis, Lean 4 formal proving, and multi-turn sandboxed code/tool environments.
+          </li>
+          <li>
+            <strong>LLM Decoding &amp; Inference-Time Reasoning:</strong> Earlier academic work studied improving reasoning reliability during decoding without extra training, including entropy-guided multi-step reasoning (<a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM</a>, EMNLP 2023), layer-wise merge decoding (<a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">NLPCC 2024</a>, Outstanding Paper), and adaptive layer-wise contrastive decoding (<a href="https://aclanthology.org/2025.findings-acl.447/">ALW</a>, ACL 2025 Findings).
+          </li>
+        </ul>
+
+        <ul class="lang-zh">
+          <li>
+            <strong>数学预训练与分级数据体系：</strong>作为第一作者主导构建 <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a>（290B+ token，L1/L2/L3 分级语料，2026 年 2 月登顶 Hugging Face Datasets Trending #1），并开源数学网页解析器（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>）、多形态精炼合成工具（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>）与分级数据管理技术报告（<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>）。
+          </li>
+          <li>
+            <strong>长思维链后训练与推理 RL：</strong>参与构建 550 万条数学长思维链 SFT 数据（<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>）并负责交付 <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a> 第一大分区 Math（32,412 题，占 37.7%）；作为第二作者参与 128K 长上下文 Critic RL 实践 <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a>，并推进无 Critic MGPO 路线，支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a> 开源发布（AIME25/26 均达 86.5，MATH-500 94.6）。
+          </li>
+          <li>
+            <strong>开放数学证明与形式化/工具推理：</strong>将强化学习从可核对答案题拓展至无唯一标准答案的奥赛证明题，建立裁判标定、样本去伪与推理时验证（GVR）链路，助力 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> 在 CMO 2026 取得 123/126 金牌成绩；当前进一步探索研究级数学题合成、Lean 4 形式化验证与多轮沙箱工具交互。
+          </li>
+          <li>
+            <strong>大模型解码与推理期增强：</strong>早期研究聚焦无需额外训练的解码期推理增强方法，包括基于信息熵的多步推理（<a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM</a>，EMNLP 2023）、跨层浅层融合解码（<a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">NLPCC 2024</a>，Outstanding Paper）与自适应层级对比解码（<a href="https://aclanthology.org/2025.findings-acl.447/">ALW</a>，ACL 2025 Findings）。
+          </li>
+        </ul>
+
+        <h2 id="publications">
+          <span class="lang-en">Publications</span>
+          <span class="lang-zh">学术论文</span>
+        </h2>
+        <ul class="pub-list">
+          <li>
+            Yuechi Zhou, <strong>Chuyue Zhou</strong>, Jianxin Zhang, Juntao Li, Min Zhang<br>
+            <span class="pub-title">ALW: Adaptive Layer-Wise Contrastive Decoding Enhancing Reasoning Ability in Large Language Models</span><br>
+            <span class="pub-venue">Findings of the Association for Computational Linguistics (Findings of ACL), 2025.</span><br>
+            <span class="pub-links"><a href="https://aclanthology.org/2025.findings-acl.447/">[paper]</a></span>
+          </li>
+          <li>
+            <strong>Yuechi Zhou*</strong>, <strong>Chuyue Zhou*</strong>, Wenjing Xie, Xinrui Wang, Jiuchang Chen, Zhenghua Ni, Juntao Li<br>
+            <span class="pub-title">The Benefits in Shallow: Merge Decoding Across Large Language Model Layers</span><br>
+            <span class="pub-venue">CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC), 2024 (Oral).</span>
+            <span class="pub-note">Outstanding Paper</span><br>
+            <span class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">[paper]</a></span>
+          </li>
+          <li>
+            <strong>Chuyue Zhou</strong>, Wangjie You, Juntao Li, Jing Ye, Kehai Chen, Min Zhang<br>
+            <span class="pub-title">INFORM: Information eNtropy based multi-step reasoning FOR large language Models</span><br>
+            <span class="pub-venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), Main Conference, 2023.</span><br>
+            <span class="pub-links"><a href="https://aclanthology.org/2023.emnlp-main.216/">[paper]</a></span>
+          </li>
+        </ul>
+
+        <h2 id="preprints">
+          <span class="lang-en">Preprints &amp; Technical Reports</span>
+          <span class="lang-zh">预印本与技术报告</span>
+        </h2>
+        <ul class="pub-list">
+          <li>
+            Haoxuan Pan, <strong>Chuyue Zhou</strong>, Xin Li, et al.<br>
+            <span class="pub-title">JustRL II: Scaling Small LLMs to 128K Reasoning with a Critic</span><br>
+            <span class="pub-venue">OpenBMB Technical Blog, 2026.</span><br>
+            <span class="pub-links"><a href="https://huggingface.co/openbmb/JustRL-II-base-model">[model &amp; citation]</a></span>
+          </li>
+          <li>
+            <strong>Yudong Wang*</strong>, <strong>Zixuan Fu*</strong>, <strong>Hengyu Zhao*</strong>, <strong>Chen Zhao*</strong>, <strong>Chuyue Zhou*</strong>, et al.<br>
+            <span class="pub-title">Data Science and Technology Towards AGI Part I: Tiered Data Management</span><br>
+            <span class="pub-venue">arXiv:2602.09003, 2026.</span>
+            <span class="pub-note">Equal Contribution</span><br>
+            <span class="pub-links">
+              <a href="https://arxiv.org/abs/2602.09003">[paper]</a> /
+              <a href="https://github.com/UltraData-OpenBMB/UltraData-Math">[code]</a> /
+              <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">[dataset]</a>
+            </span>
+          </li>
+          <li>
+            MiniCPM Team (<strong>Chuyue Zhou</strong>, co-author)<br>
+            <span class="pub-title">MiniCPM4: Ultra-Efficient LLMs on End Devices</span><br>
+            <span class="pub-venue">arXiv:2506.07900, 2025.</span><br>
+            <span class="pub-links"><a href="https://arxiv.org/abs/2506.07900">[paper]</a></span>
+          </li>
+        </ul>
+
+        <h2 id="open-source">
+          <span class="lang-en">Selected Open-Source Releases</span>
+          <span class="lang-zh">开源项目与数据集</span>
+        </h2>
+        <ul class="lang-en">
+          <li>
+            <strong>UltraData-Math</strong> (First Author, HF Datasets Trending #1, Feb 2026): 290B+ token tiered mathematical pre-training &amp; mid-training corpus.
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">[dataset]</a> /
+            <a href="https://github.com/UltraData-OpenBMB/UltraData-Math">[code]</a> /
+            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">[L0-Parser]</a> /
+            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">[L3-Generator]</a>
+          </li>
+          <li>
+            <strong>MiniCPM5-15B-A2.5B &amp; MiniCPM5-2B</strong> (Core Math Contributor): Open-source reasoning models reaching CMO 2026 123/126 gold-medal level (15B-A2.5B) and AIME25/26 86.5/86.5 (2B).
+            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[15B-A2.5B]</a> /
+            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[2B]</a>
+          </li>
+          <li>
+            <strong>UltraData-SFT-2605 &amp; UltraData-RL-2609</strong> (Math Split Lead / Core Contributor): 5.5M long-CoT math SFT split and 32.4K verifiable math RL pool (37.7% of total).
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">[SFT-2605]</a> /
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">[RL-2609]</a>
+          </li>
+          <li>
+            <strong>JustRL-II</strong> (Second Author): Scaling small LLMs to 128K mathematical reasoning with a critic.
+            <a href="https://huggingface.co/openbmb/JustRL-II-base-model">[base model]</a>
+          </li>
+        </ul>
+        <ul class="lang-zh">
+          <li>
+            <strong>UltraData-Math</strong>（第一作者，2026.02 登顶 HF Datasets Trending #1）：290B+ token 分级数学预训练与 Midtrain 语料及配套解析/合成工具。
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">[dataset]</a> /
+            <a href="https://github.com/UltraData-OpenBMB/UltraData-Math">[code]</a> /
+            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">[L0-Parser]</a> /
+            <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">[L3-Generator]</a>
+          </li>
+          <li>
+            <strong>MiniCPM5-15B-A2.5B &amp; MiniCPM5-2B</strong>（数学方向核心贡献）：15B-A2.5B 获 CMO 2026 123/126 金牌，2B 达 AIME25/26 86.5/86.5。
+            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[15B-A2.5B]</a> /
+            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[2B]</a>
+          </li>
+          <li>
+            <strong>UltraData-SFT-2605 &amp; UltraData-RL-2609</strong>（数学分区负责/核心贡献）：550 万条长思维链数学 SFT 与 32,412 题可验证数学 RL 分区（占全量 37.7%）。
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">[SFT-2605]</a> /
+            <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">[RL-2609]</a>
+          </li>
+          <li>
+            <strong>JustRL-II</strong>（第二作者）：面向 128K 长上下文小模型数学推理的 Critic RL 开源实践。
+            <a href="https://huggingface.co/openbmb/JustRL-II-base-model">[base model]</a>
+          </li>
+        </ul>
+
+        <h2 id="experience">
+          <span class="lang-en">Experience &amp; Education</span>
+          <span class="lang-zh">经历与教育背景</span>
+        </h2>
+        <ul class="exp-list lang-en">
+          <li><span class="exp-date">2025.06 – Present:</span> <strong>ModelBest / OpenBMB</strong> — LLM Algorithm Researcher (Math Direction Lead), Beijing</li>
+          <li><span class="exp-date">2024.02 – 2024.08:</span> <strong>Alibaba Tongyi Lab</strong> — LLM Research Intern (Math RAG, Code &amp; MCTS)</li>
+          <li><span class="exp-date">2022.09 – 2025.06:</span> <strong>Soochow University</strong> — M.Eng. in Computer Technology</li>
+          <li><span class="exp-date">2018.09 – 2022.06:</span> <strong>Soochow University</strong> — B.Eng. in Computer Science and Technology</li>
+        </ul>
+        <ul class="exp-list lang-zh">
+          <li><span class="exp-date">2025.06 – 至今：</span><strong>面壁智能 / OpenBMB</strong> — 大模型算法研发（数学方向主责），北京</li>
+          <li><span class="exp-date">2024.02 – 2024.08：</span><strong>阿里巴巴通义实验室</strong> — 大模型方向研究实习生（数学 RAG / Code / MCTS）</li>
+          <li><span class="exp-date">2022.09 – 2025.06：</span><strong>苏州大学</strong> — 计算机技术 硕士</li>
+          <li><span class="exp-date">2018.09 – 2022.06：</span><strong>苏州大学</strong> — 计算机科学与技术 本科</li>
+        </ul>
+      </section>
+    </article>
   </div>
+
+  <footer class="page__footer">
+    <div class="page__footer-inner">
+      <div class="page__footer-follow">
+        <strong>Follow:</strong>
+        <a href="https://github.com/ZhouChuYue" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/openbmb" target="_blank" rel="noopener">OpenBMB Hugging Face</a>
+        <a href="mailto:1363351303@qq.com">Email</a>
+      </div>
+      <div class="page__footer-copyright">
+        &copy; 2026 Chuyue Zhou (周楚越). Hosted on GitHub Pages.
+      </div>
+    </div>
+  </footer>
 
   <script>
     (function () {
@@ -491,9 +697,7 @@
       function applyLang(lang, persist) {
         document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
-        document.title = lang === "zh"
-          ? "周楚越 (Chuyue Zhou) — 大模型数学推理与后训练算法研发"
-          : "Chuyue Zhou (周楚越) — LLM Mathematical Reasoning & Post-Training";
+        document.title = lang === "zh" ? "周楚越 Chuyue Zhou" : "Chuyue Zhou 周楚越";
         btns.forEach(function (b) {
           var isActive = b.getAttribute("data-set-lang") === lang;
           b.classList.toggle("active", isActive);
