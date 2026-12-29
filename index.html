@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chuyue Zhou 周楚越</title>
-  <meta name="description" content="Chuyue Zhou (周楚越) — LLM Algorithm Researcher focusing on mathematical reasoning, post-training, open-ended proving, and verifiable math environments.">
+  <meta name="description" content="Chuyue Zhou (周楚越) — LLM Algorithm Researcher focusing on mathematical reasoning, post-training, open-ended theorem proving, and scalable math data systems.">
   <meta property="og:title" content="Chuyue Zhou 周楚越">
   <meta property="og:description" content="LLM Algorithm Researcher at ModelBest / OpenBMB">
   <meta property="og:url" content="https://zhouchuyue.github.io/">
@@ -247,7 +247,7 @@
       padding-left: 1.35rem;
     }
     .page__content li {
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
     }
     .page__content li:last-child {
       margin-bottom: 0;
@@ -257,7 +257,7 @@
       font-weight: 600;
     }
 
-    /* Publications — Zhihong Shao's classic 4-line bullet format */
+    /* Publications — classic 4-line bullet format */
     .pub-list {
       padding-left: 1.35rem;
     }
@@ -296,7 +296,7 @@
       margin-right: 0.35rem;
     }
 
-    /* Footer (AcademicPages style) */
+    /* Footer */
     .page__footer {
       background: var(--footer-bg);
       border-top: 1px solid var(--border-strong);
@@ -496,7 +496,7 @@
       <section class="page__content" itemprop="text">
         <div class="lang-en">
           <p>
-            I am an Algorithm Researcher at <a href="https://huggingface.co/openbmb">ModelBest / OpenBMB</a>, where I lead mathematical reasoning model and data R&amp;D. My work focuses on building scalable data pipelines, reinforcement learning algorithms, and verifiable environments that push mathematical reasoning in open language models—from pre-training corpora and long-CoT RLVR to open-ended theorem proving and formal/tool-augmented reasoning.
+            I am an Algorithm Researcher at <a href="https://huggingface.co/openbmb">ModelBest / OpenBMB</a>, leading mathematical reasoning model and data R&amp;D. My research focuses on scaling mathematical reasoning in open language models across the full stack—from tiered pre-training corpora and long-CoT reinforcement learning to olympiad-level open-ended theorem proving and formal/tool-augmented mathematical reasoning.
           </p>
           <p>
             I received my M.Eng. and B.Eng. in Computer Science from Soochow University (2018–2025), and previously interned at Alibaba Tongyi Lab working on tool-augmented mathematical reasoning and MCTS.
@@ -504,7 +504,7 @@
         </div>
         <div class="lang-zh">
           <p>
-            我目前在 <a href="https://huggingface.co/openbmb">面壁智能 / OpenBMB</a> 担任大模型算法研发（数学方向主责），主要聚焦大模型数学推理全链路：涵盖预训练与 Midtrain 分级数学语料治理、长思维链 SFT 与强化学习（RLVR / 无 Critic MGPO / 长上下文 MoE RL）、无标准答案开放数学证明与裁判标定，以及形式化证明（Lean 4）与可验证工具交互环境。
+            我目前在 <a href="https://huggingface.co/openbmb">面壁智能 / OpenBMB</a> 担任大模型算法研发（数学方向主责），聚焦大模型数学推理全链路：涵盖预训练与 Midtrain 分级数学语料治理、长思维链 SFT 与强化学习（RLVR / 无 Critic RL / 长上下文 MoE RL）、奥赛级开放数学证明，以及形式化与工具增强数学推理。
           </p>
           <p>
             2018–2025 年就读于苏州大学计算机科学与技术本硕，此前曾在阿里巴巴通义实验室实习，研究工具增强数学推理与 MCTS 路径搜索。
@@ -516,34 +516,40 @@
           <span class="lang-zh">研究方向与进展</span>
         </h2>
         <p class="section-lead">
-          <span class="lang-en">LLM Mathematical Reasoning, Post-Training &amp; Verifiable Environments</span>
-          <span class="lang-zh">大模型数学推理、后训练与可验证环境</span>
+          <span class="lang-en">LLM Mathematical Reasoning, Open-Ended Proving &amp; Data Systems</span>
+          <span class="lang-zh">大模型数学推理、开放数学证明与数据体系</span>
         </p>
 
         <ul class="lang-en">
           <li>
-            <strong>Math Pre-Training &amp; Tiered Data Systems:</strong> Led the <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a> project (first author; 290B+ tokens across L1/L2/L3 tiers, reaching #1 on Hugging Face Datasets Trending in Feb 2026), establishing a specialized math HTML parser (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>), multi-stage quality curation, and multi-format synthesis (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>) documented in our tiered data management report (<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>).
+            <strong>Open-Ended Mathematical Proving:</strong> Extended reasoning RL beyond verifiable short-answer problems to olympiad-level natural-language theorem proving—building proof-data faithfulness auditing, calibrated LLM-as-a-Judge reward protocols, Generate-Verify-Refine (GVR) training and test-time verification, and long-context MoE RL alignment. Contributed core proof RL models and verification workflows to <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>, which earned an official gold medal at CMO 2026 (123/126), scored 32/42 on IMO 2026 self-evaluation (gold cutoff: 29), and reached 64.1 on IMO-ProofBench (<a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">imo-harness</a>).
           </li>
           <li>
-            <strong>Long-CoT Post-Training &amp; Reasoning RL:</strong> Built large-scale verifiable long-CoT SFT (<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>, 5.5M Math split) and RLVR pools (<a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a>, 32.4K Math split, 37.7% of total), and co-authored <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a> for 128K reasoning RL alongside critic-free MGPO training, supporting <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a> (86.5 on AIME25/26, 94.6 on MATH-500).
+            <strong>Long-CoT Post-Training &amp; Reasoning RL:</strong> Built large-scale verifiable long-CoT math SFT data (<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>, 5.5M Math split) and RLVR problem pools (<a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a>, 32.4K Math split, 37.7% of total), and co-authored <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a> for 128K reasoning RL alongside critic-free RL and curriculum SFT—supporting <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a> (AIME25/26 86.5/86.5, MATH-500 94.6) and <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> (AIME25 97.3, AIME26 95.8, IMO-AnswerBench 88.2).
           </li>
           <li>
-            <strong>Open-Ended Theorem Proving &amp; Formal / Tool-Use Reasoning:</strong> Extended reasoning RL beyond short-answer verification to olympiad-level natural-language proofs through calibrated LLM judges, proof-quality auditing, and test-time verification—contributing to <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> (123/126 gold-medal level at CMO 2026). Currently exploring research-level math synthesis, Lean 4 formal proving, and multi-turn sandboxed code/tool environments.
+            <strong>Math Pre-Training &amp; Tiered Data Systems:</strong> Led the <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a> project (first author; 290B+ tokens across L1/L2/L3 tiers, reaching #1 on Hugging Face Datasets Trending in Feb 2026), releasing a specialized math HTML parser (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>), multi-stage quality curation, and multi-format synthesis (<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>) in our tiered data management report (<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>).
           </li>
           <li>
-            <strong>LLM Decoding &amp; Inference-Time Reasoning:</strong> Earlier academic work studied improving reasoning reliability during decoding without extra training, including entropy-guided multi-step reasoning (<a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM</a>, EMNLP 2023), layer-wise merge decoding (<a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">NLPCC 2024</a>, Outstanding Paper), and adaptive layer-wise contrastive decoding (<a href="https://aclanthology.org/2025.findings-acl.447/">ALW</a>, ACL 2025 Findings).
+            <strong>Formal &amp; Tool-Augmented Mathematical Reasoning:</strong> Exploring verifiable formal theorem proving and tool-augmented reasoning environments for advanced and research-level mathematics.
+          </li>
+          <li>
+            <strong>LLM Decoding &amp; Inference-Time Reasoning:</strong> Earlier academic research studied training-free decoding strategies to strengthen reasoning reliability, including entropy-guided multi-step reasoning (<a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM</a>, EMNLP 2023), layer-wise merge decoding (<a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">NLPCC 2024</a>, Outstanding Paper), and adaptive layer-wise contrastive decoding (<a href="https://aclanthology.org/2025.findings-acl.447/">ALW</a>, ACL 2025 Findings).
           </li>
         </ul>
 
         <ul class="lang-zh">
           <li>
+            <strong>开放数学证明（Open-Ended Proof）：</strong>将强化学习从可核对短答案题拓展至无唯一标准答案的奥赛级自然语言证明，建立证明题忠实度审计与数据构建、面向奥赛证明的 LLM Judge 裁判标定与奖励协议、Generate-Verify-Refine（GVR）训练与推理时验证，以及长上下文 MoE 证明 RL 训推对齐；核心证明模型与验证链路支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> 在 CMO 2026 取得 123/126 官方金牌认证、IMO 2026 自评 32/42（金牌线 29），IMO-ProofBench 达 64.1（<a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">imo-harness</a>）。
+          </li>
+          <li>
+            <strong>长思维链后训练与推理 RL：</strong>参与构建 550 万条数学长思维链 SFT 数据（<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>）并负责交付 <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a> 第一大分区 Math（32,412 题，占 37.7%）；作为第二作者参与 128K 长上下文 Critic RL 实践 <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a>，并推进课程 SFT 与无 Critic RL 路线，支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a>（AIME25/26 86.5/86.5，MATH-500 94.6）与 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a>（AIME25 97.3，AIME26 95.8，IMO-AnswerBench 88.2）开源发布。
+          </li>
+          <li>
             <strong>数学预训练与分级数据体系：</strong>作为第一作者主导构建 <a href="https://huggingface.co/datasets/openbmb/UltraData-Math">UltraData-Math</a>（290B+ token，L1/L2/L3 分级语料，2026 年 2 月登顶 Hugging Face Datasets Trending #1），并开源数学网页解析器（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L0-Parser">L0-Parser</a>）、多形态精炼合成工具（<a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">L3-Generator</a>）与分级数据管理技术报告（<a href="https://arxiv.org/abs/2602.09003">arXiv:2602.09003</a>）。
           </li>
           <li>
-            <strong>长思维链后训练与推理 RL：</strong>参与构建 550 万条数学长思维链 SFT 数据（<a href="https://huggingface.co/datasets/openbmb/UltraData-SFT-2605">UltraData-SFT-2605</a>）并负责交付 <a href="https://huggingface.co/datasets/openbmb/UltraData-RL-2609">UltraData-RL-2609</a> 第一大分区 Math（32,412 题，占 37.7%）；作为第二作者参与 128K 长上下文 Critic RL 实践 <a href="https://huggingface.co/openbmb/JustRL-II-base-model">JustRL-II</a>，并推进无 Critic MGPO 路线，支撑 <a href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a> 开源发布（AIME25/26 均达 86.5，MATH-500 94.6）。
-          </li>
-          <li>
-            <strong>开放数学证明与形式化/工具推理：</strong>将强化学习从可核对答案题拓展至无唯一标准答案的奥赛证明题，建立裁判标定、样本去伪与推理时验证（GVR）链路，助力 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B</a> 在 CMO 2026 取得 123/126 金牌成绩；当前进一步探索研究级数学题合成、Lean 4 形式化验证与多轮沙箱工具交互。
+            <strong>形式化与工具增强数学推理：</strong>持续探索面向高阶与研究级数学的形式化定理证明及可验证工具交互推理环境。
           </li>
           <li>
             <strong>大模型解码与推理期增强：</strong>早期研究聚焦无需额外训练的解码期推理增强方法，包括基于信息熵的多步推理（<a href="https://aclanthology.org/2023.emnlp-main.216/">INFORM</a>，EMNLP 2023）、跨层浅层融合解码（<a href="https://link.springer.com/chapter/10.1007/978-981-97-9434-8_30">NLPCC 2024</a>，Outstanding Paper）与自适应层级对比解码（<a href="https://aclanthology.org/2025.findings-acl.447/">ALW</a>，ACL 2025 Findings）。
@@ -619,9 +625,13 @@
             <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">[L3-Generator]</a>
           </li>
           <li>
-            <strong>MiniCPM5-15B-A2.5B &amp; MiniCPM5-2B</strong> (Core Math Contributor): Open-source reasoning models reaching CMO 2026 123/126 gold-medal level (15B-A2.5B) and AIME25/26 86.5/86.5 (2B).
-            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[15B-A2.5B]</a> /
-            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[2B]</a>
+            <strong>MiniCPM5-15B-A2.5B</strong> (Math Direction Lead / Proof &amp; Reasoning Contributor): Open-source on-device MoE model achieving CMO 2026 123/126 (official gold medal), IMO 2026 32/42 (self-eval), IMO-ProofBench 64.1, and AIME25/26 97.3/95.8.
+            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[model]</a> /
+            <a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">[imo-harness]</a>
+          </li>
+          <li>
+            <strong>MiniCPM5-2B</strong> (Core Math Contributor): On-device reasoning model reaching AIME25/26 86.5/86.5, HMMT 63.8, and MATH-500 94.6.
+            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[model]</a>
           </li>
           <li>
             <strong>UltraData-SFT-2605 &amp; UltraData-RL-2609</strong> (Math Split Lead / Core Contributor): 5.5M long-CoT math SFT split and 32.4K verifiable math RL pool (37.7% of total).
@@ -642,9 +652,13 @@
             <a href="https://huggingface.co/spaces/openbmb/UltraData-Math-L3-Generator">[L3-Generator]</a>
           </li>
           <li>
-            <strong>MiniCPM5-15B-A2.5B &amp; MiniCPM5-2B</strong>（数学方向核心贡献）：15B-A2.5B 获 CMO 2026 123/126 金牌，2B 达 AIME25/26 86.5/86.5。
-            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[15B-A2.5B]</a> /
-            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[2B]</a>
+            <strong>MiniCPM5-15B-A2.5B</strong>（数学方向主责 / 开放证明与推理核心贡献）：端侧 MoE 开源模型，获 CMO 2026 123/126 官方金牌认证、IMO 2026 自评 32/42、IMO-ProofBench 64.1、AIME25/26 97.3/95.8。
+            <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">[model]</a> /
+            <a href="https://github.com/OpenBMB/MiniCPM/blob/main/eval/imo-harness/README.md">[imo-harness]</a>
+          </li>
+          <li>
+            <strong>MiniCPM5-2B</strong>（数学方向核心贡献）：端侧小参数推理模型，AIME25/26 均达 86.5，HMMT 63.8，MATH-500 94.6。
+            <a href="https://huggingface.co/openbmb/MiniCPM5-2B">[model]</a>
           </li>
           <li>
             <strong>UltraData-SFT-2605 &amp; UltraData-RL-2609</strong>（数学分区负责/核心贡献）：550 万条长思维链数学 SFT 与 32,412 题可验证数学 RL 分区（占全量 37.7%）。
