@@ -392,7 +392,7 @@
       </ul>
 
       <figure>
-        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="三套基准的三区覆盖占比与最新一期学科对比">
+        <img src="./images/fig1_three_benchmarks_spectrum.png?v=2" alt="三套基准的三区覆盖占比与最新一期学科对比">
         <figcaption>图 1：（a）三套基准在三类学科区间的题量占比；（b）最新一期（<code>1126</code> 与 TBS 计算题）在代表性板块上的分布对比。</figcaption>
       </figure>
 
@@ -451,8 +451,8 @@
       </ol>
 
       <figure>
-        <img src="./images/fig2_arxivmath_evolution.png" alt="ArXivMath 11 期组合占比与题干答案长度变化">
-        <figcaption>图 2：ArXivMath 全 11 期（<code>1225</code>–<code>1126</code>）统计：（a）<code>math.CO</code> 占比变化；（b）题干中位长度（左轴虚线）与答案中位长度（右轴柱状）的变化。</figcaption>
+        <img src="./images/fig2_arxivmath_evolution.png?v=2" alt="ArXivMath 11 期组合占比与题干答案长度变化">
+        <figcaption>图 2：ArXivMath 全 11 期（<code>1225</code>–<code>1126</code>）统计：（a）<code>math.CO</code> 占比变化；（b）题干中位长度变化；（c）答案中位长度变化。</figcaption>
       </figure>
 
       <h3>代码在求解过程中具体解决什么问题</h3>
@@ -533,8 +533,8 @@
       </div>
 
       <figure>
-        <img src="./images/fig3_arxivlean_leap.png" alt="ArXivLean 四期代码规模增长与 1126 工具调用画像">
-        <figcaption>图 3：（a）ArXivLean 四期题面冻结定义行数与通过解 Lean 行数中位数；（b）<code>1126</code> 抽样轨迹（n=120）中的各类工具调用比例。</figcaption>
+        <img src="./images/fig3_arxivlean_leap.png?v=2" alt="ArXivLean 四期代码规模增长与 1126 工具调用画像">
+        <figcaption>图 3：ArXivLean 四期规模与工具使用：（a）题面冻结定义行数中位数；（b）通过解 Lean 代码行数中位数；（c）<code>1126</code> 抽样轨迹（n=120）中的各类工具调用比例。</figcaption>
       </figure>
 
       <ul>
@@ -543,13 +543,13 @@
         <li><strong>失败主要停在未完成的数学子目标，而非语法编译错误：</strong>统计 <code>1126</code> 全部 233 条失败提交回执，135 次因核心引理未能证出而残留 <code>sorry</code> 占位符被拒，79 次到预算耗尽仍未写出有效的正反结论声明，死于单纯语法报错的极少。代码量上到两千行规模后，多文件模块切分与长上下文压缩（保留前序试算出的反例线索与关键报错）比单步 tactic 选择更影响成败。</li>
       </ul>
 
-      <h2 id="zh-sec4">四、TBS-Math（17 题）：合成数据生成规则与留出集验收</h2>
+      <h2 id="zh-sec4">4. TBS-Math（17 题）：合成数据生成规则与留出集验收</h2>
       <p>
         <code>harbor-framework/terminal-bench-science</code> 中的 17 道数学题除开 4 道 Lean 证明题（3 道新论文定理 + 1 道 1944 年 Onsager 二维 Ising 自由能定理），其余 <strong>13 道计算与建模题</strong>分布在最优化（4 题）、动力系统辨识（3 题）、统计推断（3 题）、稀疏线性方程组求解（2 题）和信道编码（1 题）（图 4）。
       </p>
 
       <figure>
-        <img src="./images/fig4_tbs_math_breakdown.png" alt="TBS-Math 17 道题的学科与数据来源构成">
+        <img src="./images/fig4_tbs_math_breakdown.png?v=2" alt="TBS-Math 17 道题的学科与数据来源构成">
         <figcaption>图 4：TBS-Math（17 题）的（a）细分方向分布与（b）数据来源构成。</figcaption>
       </figure>
 
@@ -674,7 +674,7 @@
       </ul>
 
       <figure>
-        <img src="./images/fig1_three_benchmarks_spectrum.png" alt="Three-zone coverage breakdown and subfield contrasts">
+        <img src="./images/fig1_three_benchmarks_spectrum.png?v=2" alt="Three-zone coverage breakdown and subfield contrasts">
         <figcaption>Figure 1: (a) Task share across three subfield groups; (b) subfield contrasts in the latest releases.</figcaption>
       </figure>
 
@@ -693,8 +693,8 @@
       </ol>
 
       <figure>
-        <img src="./images/fig2_arxivmath_evolution.png" alt="ArXivMath 11-release evolution">
-        <figcaption>Figure 2: ArXivMath across 11 releases (<code>1225</code>–<code>1126</code>): (a) <code>math.CO</code> share; (b) median prompt length (left axis) and median answer length (right axis).</figcaption>
+        <img src="./images/fig2_arxivmath_evolution.png?v=2" alt="ArXivMath 11-release evolution">
+        <figcaption>Figure 2: ArXivMath across 11 releases (<code>1225</code>–<code>1126</code>): (a) <code>math.CO</code> share; (b) median prompt length; (c) median answer length.</figcaption>
       </figure>
 
       <p>
@@ -713,8 +713,8 @@
       </p>
 
       <figure>
-        <img src="./images/fig3_arxivlean_leap.png" alt="ArXivLean scale growth and hybrid tool usage">
-        <figcaption>Figure 3: (a) Median frozen prompt definitions and passing Lean proof lines across four releases; (b) tool invocation share across 120 audited <code>1126</code> trajectories.</figcaption>
+        <img src="./images/fig3_arxivlean_leap.png?v=2" alt="ArXivLean scale growth and hybrid tool usage">
+        <figcaption>Figure 3: ArXivLean scale growth and tool usage: (a) median frozen prompt definitions; (b) median passing Lean proof lines; (c) tool invocation share across 120 audited <code>1126</code> trajectories.</figcaption>
       </figure>
 
       <ul>
@@ -729,7 +729,7 @@
       </p>
 
       <figure>
-        <img src="./images/fig4_tbs_math_breakdown.png" alt="TBS-Math subdomain and provenance breakdown">
+        <img src="./images/fig4_tbs_math_breakdown.png?v=2" alt="TBS-Math subdomain and provenance breakdown">
         <figcaption>Figure 4: TBS-Math (17 tasks) by (a) subdomain and (b) data provenance.</figcaption>
       </figure>
 
